@@ -44,6 +44,10 @@ jobs:
 
       - name: Install app dependencies
         run: pnpm install --frozen-lockfile
+      - name: Check browser JavaScript syntax
+        run: |
+          node --input-type=module --check < public/app.js
+          node --check public/firebase-messaging-sw.js
 
       - name: Bundle native notification bridge
         run: pnpm run native:bundle
